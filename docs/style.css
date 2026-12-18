@@ -53,3 +53,4 @@ details p{max-width:82ch;margin-top:10px}
 footer .wrap{padding:26px 0;color:var(--mute);font-size:.92rem}
 @media(max-width:850px){.hero .wrap,.grid{grid-template-columns:1fr;gap:26px}.hero .wrap,section:not(.hero){padding:34px 0}.lead{max-width:60ch}header .wrap,nav{gap:15px}header .wrap{padding:18px 0}aside{padding:23px}header svg{width:122px}}
 @media(max-width:580px){body{font-size:16px}nav a:first-child,nav a:nth-child(2){display:none}td,th{font-size:.875rem;padding:10px 8px}th:first-child{width:26%}.links{gap:15px}blockquote{font-size:1rem}footer .wrap{gap:12px}h1{font-size:2.55rem}}
+.clients{margin:24px 0}.clients article>p{margin-top:8px}#compatibility .note{margin-bottom:26px}#compatibility{overflow-wrap:anywhere}

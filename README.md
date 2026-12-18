@@ -1,16 +1,33 @@
 # Меркатус Amazon Top 10 — поиск новинок Amazon и поставщиков на 1688
 
-**Amazon Top 10 от Меркатуса (Merkatys)** — скилл для OpenAI Codex, который помогает продавцам Wildberries выбрать товары для закупки в Китае. Он находит до 10 новинок Amazon в одной нише, проверяет динамику спроса на WB и подбирает похожие товары на 1688 по фото и комплектации.
+**Amazon Top 10 от Меркатуса (Merkatys)** — скилл для **OpenAI Codex, Claude Code и Gemini CLI**, который помогает продавцам Wildberries выбрать товары для закупки в Китае. Он находит до 10 новинок Amazon в одной нише, проверяет динамику спроса на WB и подбирает похожие товары на 1688 по фото и комплектации.
 
-[Руководство с примером подбора](https://leosvcnk-bot.github.io/amazon-merkatys-top10-download/) · [Установка](#установка-в-codex) · [Вопросы и ответы](#частые-вопросы) · [English guide](https://leosvcnk-bot.github.io/amazon-merkatys-top10-download/en/)
+[Руководство с примером подбора](https://leosvcnk-bot.github.io/amazon-merkatys-top10-download/) · [Совместимость с ИИ](#совместимость-с-ии) · [Установка](#установка) · [Вопросы и ответы](#частые-вопросы) · [English guide](https://leosvcnk-bot.github.io/amazon-merkatys-top10-download/en/)
 
-**Merkatys Amazon Top 10** is a product research and sourcing skill for OpenAI Codex. It connects Amazon New Releases with Wildberries demand data and 1688 supplier listings. A Merkatys subscription is required for analysis.
+**Merkatys Amazon Top 10** is a product research and sourcing skill for OpenAI Codex, Claude Code and Gemini CLI. It connects Amazon New Releases with Wildberries demand data and 1688 supplier listings. A Merkatys subscription is required for analysis.
 
 **[Скачать Amazon Top 10 (.skill)](https://github.com/leosvcnk-bot/amazon-merkatys-top10-download/releases/latest/download/amazon-merkatys-top10.skill)** · [Контрольная сумма SHA-256](https://github.com/leosvcnk-bot/amazon-merkatys-top10-download/releases/latest/download/SHA256SUMS.txt) · [Лицензия Меркатуса](LICENSE)
 
 Скачать и установить скилл может каждый. Для работы нужны действующая [подписка «Инструменты селлера Меркатус»](https://learn.merkatys.ru/seller-tool), [личный токен](https://learn.merkatys.ru/account?mode=8) и доступ к обоим PRO-инструментам — расширенной аналитике товаров и поисковым запросам.
 
-## Как выбрать товар для Wildberries с помощью Amazon и 1688
+## Совместимость с ИИ
+
+В архиве один скилл формата Agent Skills. Для запуска нужны Python 3.12, зависимости из `requirements.txt`, доступ к API Меркатуса и возможность безопасно задать переменную окружения `MERKATYS_TOKEN`.
+
+| Среда | Как использовать |
+| --- | --- |
+| [OpenAI Codex](https://developers.openai.com/codex/skills/) | Распакуйте в `~/.agents/skills/` и выберите `$amazon-merkatys-top10`. Если рабочая копия уже установлена в `~/.codex/skills/`, повторная установка не нужна. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Распакуйте в `~/.claude/skills/`. В новой сессии введите `/amazon-merkatys-top10` и добавьте запрос. |
+| [Google Gemini CLI](https://geminicli.com/docs/cli/skills/) | Используйте `~/.agents/skills/`. Можно использовать одну установку с Codex. Проверьте наличие скилла через `/skills list`. |
+| [ChatGPT (GPT)](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | Если в вашем рабочем пространстве доступны Skills и импорт, выберите Skills → Add → Upload from your computer. Есть ограничения на выполнение кода и внешние подключения. Запуск этого пакета в веб-чате не подтверждён. |
+| [Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | При доступной загрузке навыков переименуйте проверенную копию файла из `.skill` в `.zip` и импортируйте её через Skills. Если нет безопасной настройки токена и доступа к API, используйте Claude Code. |
+| Gemini в браузере | Для запуска используйте Gemini CLI. В чате можно обсудить готовый отчёт, если он не содержит конфиденциальных данных. |
+
+В Claude Code 2.1.318 и Gemini CLI 0.74.1 проверено распознавание скилла. Из обоих каталогов установки проверена команда `status` с доступом к двум PRO-инструментам. Полный поиск на Amazon и 1688 в этих клиентах не тестировался. Никогда не вставляйте ключи в чат.
+
+## Как найти новые товары на Amazon и поставщиков на 1688
+
+Начните с категории, назовите площадку для проверки спроса и укажите размер партии. Вот что войдёт в подборку.
 
 | Этап | Что проверяет скилл |
 | --- | --- |
@@ -31,22 +48,26 @@
 
 [Пример сравнения двух предложений на 1688](https://leosvcnk-bot.github.io/amazon-merkatys-top10-download/#example)
 
-## Установка в Codex
+<a id="установка-в-codex"></a>
+
+## Установка
+
+Выберите папку для своей программы из [таблицы совместимости](#совместимость-с-ии). Команды ниже предназначены для локальных клиентов.
 
 1. Прочитайте [условия использования](LICENSE). Скачайте файл **amazon-merkatys-top10.skill** и **SHA256SUMS.txt** по ссылкам выше в одну папку. В стандартных архивах GitHub «Source code» установочного пакета нет.
-2. Сверьте SHA-256. Файл `.skill` — это ZIP-архив. Извлеките единственную папку `amazon-merkatys-top10` в каталог навыков Codex. Если папка уже существует, сначала сохраните предыдущую версию отдельно.
-3. Установите зависимости в отдельное окружение Python 3.12. Перезапустите Codex и откройте новый чат.
+2. Сверьте SHA-256. Файл `.skill` — это ZIP-архив. Извлеките единственную папку `amazon-merkatys-top10` в выбранный каталог навыков. Если папка уже существует, сначала сохраните предыдущую версию отдельно.
+3. Установите зависимости в отдельное окружение Python 3.12. После настройки доступа откройте новую сессию ИИ-агента.
 4. Задайте `MERKATYS_TOKEN` в защищённом окружении процесса, из которого запускаются скрипты. Проверьте доступ командой ниже. Ключи и пароли не отправляйте в чат и не сохраняйте в папке скилла.
 
 ### macOS и Linux
 
-Выполните из папки с двумя скачанными файлами. При ошибке проверки или существующей установке команды остановятся.
+Выполните из папки с двумя скачанными файлами. Первая строка подходит для Codex и Gemini CLI. Для Claude Code используйте вместо неё `ROOT="$HOME/.claude/skills"`. При ошибке проверки или существующей установке команды остановятся.
 
 ```bash
+ROOT="$HOME/.agents/skills"
 (
   set -e
   shasum -a 256 -c SHA256SUMS.txt
-  ROOT="${CODEX_HOME:-$HOME/.codex}/skills"
   SKILL="$ROOT/amazon-merkatys-top10"
   test ! -e "$SKILL" || { echo "Папка уже существует"; exit 1; }
   mkdir -p "$ROOT"
@@ -56,16 +77,16 @@
 )
 ```
 
-После настройки переменных окружения проверьте доступ.
+После настройки переменных окружения проверьте доступ в том же терминале, где задана `ROOT`.
 
 ```bash
-SKILL="${CODEX_HOME:-$HOME/.codex}/skills/amazon-merkatys-top10"
+SKILL="$ROOT/amazon-merkatys-top10"
 "$SKILL/.venv/bin/python" "$SKILL/scripts/merkatys_api.py" status
 ```
 
 ### Windows
 
-Сравните результат `Get-FileHash .\amazon-merkatys-top10.skill -Algorithm SHA256` в PowerShell со значением из SHA256SUMS.txt. При совпадении откройте копию пакета с расширением `.zip` и извлеките папку скилла в `%USERPROFILE%\.codex\skills`. Если задан CODEX_HOME, используйте его каталог `skills`. Из папки скилла выполните в PowerShell следующие команды.
+Сравните результат `Get-FileHash .\amazon-merkatys-top10.skill -Algorithm SHA256` в PowerShell со значением из SHA256SUMS.txt. При совпадении откройте копию пакета с расширением `.zip` и извлеките папку скилла в `%USERPROFILE%\.agents\skills` для Codex или Gemini CLI либо в `%USERPROFILE%\.claude\skills` для Claude Code. Из папки скилла выполните в PowerShell следующие команды.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -96,7 +117,7 @@ py -3.12 -m venv .venv
 
 ### Какой файл скачать с GitHub?
 
-В [последнем выпуске](https://github.com/leosvcnk-bot/amazon-merkatys-top10-download/releases/latest) выберите `amazon-merkatys-top10.skill` и файл сверки `SHA256SUMS.txt`. Идентификатор скилла в Codex — `amazon-merkatys-top10`.
+В [последнем выпуске](https://github.com/leosvcnk-bot/amazon-merkatys-top10-download/releases/latest) выберите `amazon-merkatys-top10.skill` и файл сверки `SHA256SUMS.txt`. Идентификатор скилла — `amazon-merkatys-top10`.
 
 ## Лицензия
 
